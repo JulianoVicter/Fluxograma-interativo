@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scroll-Driven Scene</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section
+        class="scroll-story"
+        data-scroll-story
+        aria-labelledby="story-title"
+      >
+        <div class="story-stage" data-story-stage>
+          <div class="story-frame">
+            <header class="scene-header">
+              <div class="scene-header__copy">
+                <p class="scene-kicker">Scroll-driven prototype</p>
+                <h1 id="story-title">
+                  A cena fica fixa enquanto o scroll move o estado.
+                </h1>
+
+                <div class="scene-copy-stack" aria-live="polite">
+                  <p class="scene-copy" data-copy="overview">
+                    A fase inicial apresenta o ecossistema completo, com todos
+                    os pontos visiveis e distribuicao ampla na cena.
+                  </p>
+
+                  <p class="scene-copy" data-copy="focus">
+                    No trecho intermediario, os elementos se reorganizam para
+                    aproximar o olhar do conteudo principal e do painel de
+                    decisao.
+                  </p>
+
+                  <p class="scene-copy" data-copy="action">
+                    No final, a composicao se consolida. O scroll deixa de ser
+                    leitura e passa a parecer um controle de timeline.
+                  </p>
+                </div>
+              </div>
+
+              <dl class="scene-status">
+                <div class="scene-status__item">
+                  <dt>Fase atual</dt>
+                  <dd data-phase-label>Contexto</dd>
+                </div>
+
+                <div class="scene-status__item">
+                  <dt>Controle</dt>
+                  <dd>scroll como timeline</dd>
+                </div>
+              </dl>
+            </header>
+
+            <div class="scene-surface" data-scene-surface>
+              <div class="scene-rings" aria-hidden="true">
+                <span class="scene-ring scene-ring--outer"></span>
+                <span class="scene-ring scene-ring--inner"></span>
+              </div>
+
+              <div class="scene-axis scene-axis--horizontal" aria-hidden="true"></div>
+              <div class="scene-axis scene-axis--vertical" aria-hidden="true"></div>
+
+              <article class="scene-node scene-node--small" data-node="entry">
+                <span class="scene-node__index">01</span>
+                <h2>Entrada</h2>
+                <p>Sinal inicial para abrir a narrativa.</p>
+              </article>
+
+              <article class="scene-node scene-node--small" data-node="pulse">
+                <span class="scene-node__index">02</span>
+                <h2>Pulso</h2>
+                <p>Leitura rapida do estado atual.</p>
+              </article>
+
+              <article class="scene-node scene-node--medium" data-node="bridge">
+                <span class="scene-node__index">03</span>
+                <h2>Conexao</h2>
+                <p>Organiza o fluxo antes do foco.</p>
+              </article>
+
+              <article
+                class="scene-node scene-node--large scene-node--focus"
+                data-node="focus"
+              >
+                <span class="scene-node__index">04</span>
+                <h2>Nucleo</h2>
+                <p>Elemento central que recebe a maior atencao.</p>
+              </article>
+
+              <article class="scene-node scene-node--small" data-node="assist">
+                <span class="scene-node__index">05</span>
+                <h2>Apoio</h2>
+                <p>Informacao auxiliar sem disputar foco.</p>
+              </article>
+
+              <article
+                class="scene-node scene-node--medium scene-node--result"
+                data-node="result"
+              >
+                <span class="scene-node__index">06</span>
+                <h2>Saida</h2>
+                <p>Destino final quando a cena consolida.</p>
+              </article>
+
+              <aside class="scene-panel" data-route-panel>
+                <p class="scene-panel__eyebrow">Painel interativo</p>
+
+                <div class="scene-panel__routes" data-route-picker>
+                  <button
+                    type="button"
+                    class="route-button is-active"
+                    data-route="map"
+                    aria-pressed="true"
+                  >
+                    Mapa
+                  </button>
+                  <button
+                    type="button"
+                    class="route-button"
+                    data-route="focus"
+                    aria-pressed="false"
+                  >
+                    Foco
+                  </button>
+                  <button
+                    type="button"
+                    class="route-button"
+                    data-route="launch"
+                    aria-pressed="false"
+                  >
+                    Acao
+                  </button>
+                </div>
+
+                <div class="scene-panel__content">
+                  <p class="scene-panel__kicker" data-panel-kicker>Fluxo base</p>
+                  <h2 data-panel-title>Mapa da jornada</h2>
+                  <p data-panel-description>
+                    Uma visao geral para entender como os pontos se relacionam
+                    antes de aproximar o foco.
+                  </p>
+
+                  <ul class="scene-panel__stats">
+                    <li>
+                      <span>Momento</span>
+                      <strong data-panel-phase>Contexto</strong>
+                    </li>
+                    <li>
+                      <span>Intensidade</span>
+                      <strong data-panel-intensity>baixa</strong>
+                    </li>
+                    <li>
+                      <span>Interacao</span>
+                      <strong>ativa</strong>
+                    </li>
+                  </ul>
+                </div>
+
+                <button
+                  type="button"
+                  class="scene-panel__toggle"
+                  data-details-toggle
+                  aria-expanded="false"
+                  aria-controls="panel-details"
+                >
+                  Ver detalhes tecnicos
+                </button>
+
+                <div
+                  class="scene-panel__details"
+                  id="panel-details"
+                  data-details
+                  hidden
+                >
+                  <p data-panel-details-copy>
+                    O painel continua utilizavel porque a animacao depende do
+                    scroll e so atualiza transform e opacity, sem camadas que
+                    bloqueiem clique ou foco.
+                  </p>
+                </div>
+              </aside>
+
+              <article class="scene-cta" data-final-cta>
+                <p class="scene-cta__eyebrow">Fase final</p>
+                <h2>Estado consolidado para acao.</h2>
+                <p>
+                  No ultimo trecho, a narrativa estabiliza e deixa um proximo
+                  passo claro para continuar a experiencia.
+                </p>
+                <a class="scene-cta__link" href="#details-section">
+                  Continuar leitura
+                </a>
+              </article>
+            </div>
+
+            <footer class="scene-footer">
+              <ol class="phase-track" aria-label="Fases da narrativa">
+                <li class="phase-track__item is-active" data-phase-pill="overview">
+                  <span>01</span>
+                  Contexto
+                </li>
+                <li class="phase-track__item" data-phase-pill="focus">
+                  <span>02</span>
+                  Foco
+                </li>
+                <li class="phase-track__item" data-phase-pill="action">
+                  <span>03</span>
+                  Acao
+                </li>
+              </ol>
+
+              <div class="progress-meter" aria-hidden="true">
+                <span class="progress-meter__fill" data-progress-fill></span>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <section class="details-section" id="details-section" aria-label="Resumo">
+        <div class="details-grid">
+          <article class="details-card">
+            <p class="details-card__label">Arquitetura</p>
+            <h2>Sticky + timeline manual</h2>
+            <p>
+              A viewport parece fixa porque a secao gera altura e a cena fica em
+              <code>position: sticky</code>.
+            </p>
+          </article>
+
+          <article class="details-card">
+            <p class="details-card__label">Interatividade</p>
+            <h2>Painel ainda clicavel</h2>
+            <p>
+              Os elementos decorativos nao capturam ponteiro. O painel interage
+              normalmente em qualquer frame.
+            </p>
+          </article>
+
+          <article class="details-card">
+            <p class="details-card__label">Performance</p>
+            <h2>Transform e opacity</h2>
+            <p>
+              O script so recalcula progresso no scroll e aplica transformacoes
+              batched com <code>requestAnimationFrame</code>.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
